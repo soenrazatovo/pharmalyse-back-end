@@ -1,4 +1,5 @@
 const express = require("express")
+const cookieParser = require("cookie-parser")
 const app = express()
 
 const cors = require("cors")
@@ -9,6 +10,8 @@ const corsOptions = {
     credentials: true,
 }
 app.use(cors(corsOptions))
+app.use(express.json())
+app.use(cookieParser())
 
 const indexRouter = require("./routes/index.js")
 const userRouter = require("./routes/user.js")
