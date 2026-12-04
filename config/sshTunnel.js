@@ -1,5 +1,3 @@
-require("dotenv").config();
-
 const { createTunnel } = require('tunnel-ssh');
 
 async function createSSHTunnel(srcAddr = 'localhost', srcPort = 3306) {

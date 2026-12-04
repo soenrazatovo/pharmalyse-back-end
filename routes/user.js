@@ -66,12 +66,12 @@ router.post('/login', (req, res) => {
 
         // Invalid email
         if (result.length === 0) {
-            return res.status(401).json({ message: 'Identifiants invalides.' });
+            return res.status(401).json({ message: 'L’adresse e-mail et/ou le mot de passe sont invalides.' });
         }
         
         try {
             if (!bcrypt.compareSync(password, result[0].password)) {
-                return res.status(401).json({ message: 'Identifiants invalides.' });
+                return res.status(401).json({ message: 'L’adresse e-mail et/ou le mot de passe sont invalides.' });
             }
 
             const user = { id: result[0].id, firstname: result[0].firstname, surname: result[0].surname, email: result[0].email, role: result[0].role };
